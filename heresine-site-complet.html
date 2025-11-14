@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hérésine - Créations en résine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================================
+           🌙 HÉRÉSINE - STYLE PRINCIPAL
+           ================================ */
+
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Couleurs principales */
+        :root {
+            --noir: #121212;
+            --blanc: #ffffff;
+            --accent: #c4a747;
+            --gris: #f5f5f5;
+            --gris-fonce: #2e2e2e;
+        }
+
+        /* Structure générale */
+        body {
+            background-color: var(--blanc);
+            color: var(--noir);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background-color: var(--noir);
+            color: var(--blanc);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links li a {
+            color: var(--blanc);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: var(--accent);
+        }
+
+        /* Icônes de navigation */
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-icons a {
+            color: var(--blanc);
+            text-decoration: none;
+            font-size: 1.3rem;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            background-color: var(--accent);
+            color: var(--noir);
+            font-size: 0.75rem;
+            border-radius: 50%;
+            padding: 2px 6px;
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            font-weight: bold;
+        }
+
+        /* Menu mobile */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--blanc);
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: var(--noir);
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                text-align: center;
+                padding: 1rem 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+        }
+
+        /* ========== SECTION HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--blanc);
+            text-align: center;
+            padding: 8rem 2rem;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background-color: var(--accent);
+            color: var(--noir);
+            text-decoration: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            display: inline-block;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background-color: var(--blanc);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ========== SECTIONS ========== */
+        .page-content {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--noir);
+        }
+
+        .page-content > p {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: var(--gris-fonce);
+        }
+
+        /* ========== PRODUITS ========== */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .product-card {
+            background: var(--gris);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            font-size: 4rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .product-price {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+        }
+
+        .add-to-cart {
+            background-color: var(--accent);
+            color: var(--noir);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--noir);
+            color: var(--blanc);
+        }
+
+        /* ========== PANIER ========== */
+        .cart-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cart-empty {
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .cart-total {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 2rem 0;
+            color: var(--accent);
+        }
+
+        /* ========== FORMULAIRE CONTACT ========== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background-color: var(--noir);
+            color: var(--blanc);
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #333;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: var(--blanc);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            color: var(--accent);
+        }
+
+        .social-links a {
+            color: var(--blanc);
+            margin-right: 0.8rem;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* ========== COOKIES ========== */
+        .cookie-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--gris-fonce);
+            color: var(--blanc);
+            padding: 1rem;
+            text-align: center;
+            display: none;
+            z-index: 200;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .cookie-banner.show {
+            display: block;
+        }
+
+        .cookie-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cookie-content button {
+            margin: 0 0.5rem;
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cookie-content button:first-of-type {
+            background: var(--accent);
+            color: var(--noir);
+        }
+
+        .cookie-content button:last-of-type {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .cookie-content button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ========== SECTIONS CACHÉES ========== */
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo" onclick="showSection('home')">Hérésine</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" onclick="showSection('home')">Accueil</a></li>
+                <li><a href="#" onclick="showSection('products')">Produits</a></li>
+                <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" onclick="showSection('cart')">🛒<span class="cart-count" id="cartCount">0</span></a>
+                <a href="#">👤</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- SECTION ACCUEIL -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <h1>✨ Des créations uniques en résine ✨</h1>
+            <p>La résine se transforme en poésie visuelle</p>
+            <p>📍 Agen</p>
+            <a href="#" onclick="showSection('contact')" class="cta-button">Commandez vos créations</a>
+        </div>
+    </section>
+
+    <!-- SECTION PRODUITS -->
+    <section id="products" class="section">
+        <main class="page-content">
+            <h1 class="page-title">Nos Créations en Résine</h1>
+            <p>✨ Des pièces uniques et poétiques façonnées en résine</p>
+            <div class="product-grid" id="productGrid"></div>
+        </main>
+    </section>
+
+    <!-- SECTION PANIER -->
+    <section id="cart" class="section">
+        <main class="page-content">
+            <h1 class="page-title">Votre Panier</h1>
+            <div class="cart-container" id="cartContainer">
+                <div class="cart-empty">
+                    <p>Votre panier est vide.</p>
+                    <a href="#" onclick="showSection('products')" class="cta-button">Continuer vos achats</a>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact" class="section">
+        <main class="page-content">
+            <h1 class="page-title">Contactez-nous</h1>
+            <p>Écrivez-nous pour vos commandes 📩</p>
+            <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Nom</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="cta-button" style="width:100%;">Envoyer</button>
+            </form>
+        </main>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Hérésine</h3>
+                <p>Des créations uniques où la résine se transforme en poésie visuelle</p>
+                <p>📍 Agen</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/_heresine_/" target="_blank">📷 Instagram</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Liens rapides</h3>
+                <ul>
+                    <li><a href="#" onclick="showSection('home')">Accueil</a></li>
+                    <li><a href="#" onclick="showSection('products')">Produits</a></li>
+                    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Informations</h3>
+                <ul>
+                    <li><a href="#" onclick="alert('Mentions légales')">Mentions légales</a></li>
+                    <li><a href="#" onclick="alert('Politique de confidentialité')">Confidentialité</a></li>
+                    <li><a href="#" onclick="alert('CGV')">CGV</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Hérésine. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- COOKIE BANNER -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <p>Nous utilisons des cookies pour améliorer votre expérience. 
+            <button onclick="acceptCookies()">Accepter</button> 
+            <button onclick="declineCookies()">Refuser</button></p>
+        </div>
+    </div>
+
+    <script>
+        // =====================
+        // Variables globales
+        // =====================
+        let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+        const products = [
+            {id: 1, name: "Pendentif Résine", price: 29.99, image: "💎"},
+            {id: 2, name: "Bague Résine", price: 39.99, image: "💍"},
+            {id: 3, name: "Boucles d'oreilles Résine", price: 19.99, image: "✨"},
+            {id: 4, name: "Plaque décorative Résine", price: 49.99, image: "🖼️"},
+            {id: 5, name: "Vase Résine", price: 59.99, image: "🏺"},
+            {id: 6, name: "Bijou personnalisé", price: 69.99, image: "🎨"}
+        ];
+
+        // =====================
+        // Navigation entre sections
+        // =====================
+        function showSection(sectionId) {
+            // Masquer toutes les sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Afficher la section demandée
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            // Fermer le menu mobile
+            document.getElementById('navLinks').classList.remove('active');
+
+            // Scroll vers le haut
+            window.scrollTo(0, 0);
+
+            // Mettre à jour le contenu si nécessaire
+            if (sectionId === 'products') {
+                displayProducts();
+            } else if (sectionId === 'cart') {
+                updateCartPage();
+            }
+        }
+
+        // =====================
+        // Affichage des produits
+        // =====================
+        function displayProducts() {
+            const grid = document.getElementById("productGrid");
+            if (!grid) return;
+
+            grid.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <div class="product-image">${p.image}</div>
+                    <div class="product-info">
+                        <h3>${p.name}</h3>
+                        <p class="product-price">${p.price.toFixed(2)} €</p>
+                        <button class="add-to-cart" onclick='addToCart(${JSON.stringify(p)})'>Ajouter au panier</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =====================
+        // Gestion du panier
+        // =====================
+        function addToCart(product) {
+            cart.push(product);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            alert(`${product.name} ajouté au panier !`);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            updateCartCount();
+            updateCartPage();
+        }
+
+        function updateCartCount() {
+            const countElem = document.getElementById("cartCount");
+            if (countElem) {
+                countElem.textContent = cart.length;
+            }
+        }
+
+        function updateCartPage() {
+            const container = document.getElementById("cartContainer");
+            if (!container) return;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="cart-empty">
+                        <p>Votre panier est vide.</p>
+                        <a href="#" onclick="showSection('products')" class="cta-button">Continuer vos achats</a>
+                    </div>
+                `;
+            } else {
+                let total = 0;
+                const cartItems = cart.map((item, index) => {
+                    total += item.price;
+                    return `
+                        <div class="product-card">
+                            <div class="product-image">${item.image}</div>
+                            <div class="product-info">
+                                <h3>${item.name}</h3>
+                                <p class="product-price">${item.price.toFixed(2)} €</p>
+                                <button onclick="removeFromCart(${index})" class="add-to-cart" style="background:#ef4444;">Retirer</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                container.innerHTML = `
+                    <div class="product-grid">
+                        ${cartItems}
+                    </div>
+                    <h2 class="cart-total">Total : ${total.toFixed(2)} €</h2>
+                    <div style="text-align:center;">
+                        <a href="#" onclick="checkout()" class="cta-button">Procéder au paiement</a>
+                    </div>
+                `;
+            }
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Votre panier est vide !");
+                return;
+            }
+            alert("Fonctionnalité de paiement à venir ! Contactez-nous sur Instagram pour finaliser votre commande.");
+            showSection('contact');
+        }
+
+        // =====================
+        // Menu mobile
+        // =====================
+        function toggleMenu() {
+            const nav = document.getElementById("navLinks");
+            nav.classList.toggle("active");
+        }
+
+        // =====================
+        // Cookie banner
+        // =====================
+        function showCookieBanner() {
+            const banner = document.getElementById("cookieBanner");
+            if (!sessionStorage.getItem("cookiesAccepted") && banner) {
+                banner.classList.add("show");
+            }
+        }
+
+        function acceptCookies() {
+            sessionStorage.setItem("cookiesAccepted", "true");
+            document.getElementById("cookieBanner").classList.remove("show");
+        }
+
+        function declineCookies() {
+            sessionStorage.setItem("cookiesAccepted", "false");
+            document.getElementById("cookieBanner").classList.remove("show");
+        }
+
+        // =====================
+        // Formulaire de contact
+        // =====================
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            alert(`Merci ${name} ! Votre message a été envoyé. Nous vous répondrons à ${email} dans les plus brefs délais.`);
+            event.target.reset();
+        }
+
+        // =====================
+        // Initialisation
+        // =====================
+        document.addEventListener("DOMContentLoaded", () => {
+            updateCartCount();
+            showCookieBanner();
+            displayProducts();
+        });
+    </script>
+</body>
+</html>

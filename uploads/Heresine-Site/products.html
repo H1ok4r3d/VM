@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hérésine - Produits en résine</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<header>
+<nav>
+    <div class="logo">Hérésine</div>
+    <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="products.html">Produits</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+        <a href="cart.html">🛒<span class="cart-count" id="cartCount">0</span></a>
+        <a href="#">👤</a>
+    </div>
+</nav>
+</header>
+
+<main class="page-content">
+<h1 class="page-title">Nos Créations en Résine</h1>
+<p>✨ Des pièces uniques et poétiques façonnées en résine</p>
+<div class="product-grid" id="productGrid"></div>
+</main>
+
+<footer>
+<div class="footer-content">
+    <div class="footer-section">
+        <h3>Hérésine</h3>
+        <p>Des créations uniques où la résine se transforme en poésie visuelle</p>
+        <p>📍 Agen</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_heresine_/" target="_blank">📷</a>
+        </div>
+    </div>
+</div>
+<div class="copyright">
+    <p>&copy; 2025 Hérésine. Tous droits réservés.</p>
+</div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+const products = [
+    {id:1, name:"Pendentif Résine", price:29.99, image:"💎"},
+    {id:2, name:"Bague Résine", price:39.99, image:"💍"},
+    {id:3, name:"Boucles d'oreilles Résine", price:19.99, image:"✨"},
+    {id:4, name:"Plaque décorative Résine", price:49.99, image:"🖼️"},
+    {id:5, name:"Vase Résine", price:59.99, image:"🏺"},
+    {id:6, name:"Bijou personnalisé", price:69.99, image:"🎨"}
+];
+
+const grid = document.getElementById("productGrid");
+grid.innerHTML = products.map(p => `
+    <div class="product-card">
+        <div class="product-image">${p.image}</div>
+        <div class="product-info">
+            <h3>${p.name}</h3>
+            <p class="product-price">${p.price.toFixed(2)} €</p>
+            <button class="add-to-cart" onclick='addToCart(${JSON.stringify(p)})'>Ajouter au panier</button>
+        </div>
+    </div>
+`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hérésine - Créations en résine</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<header>
+<nav>
+    <div class="logo">Hérésine</div>
+    <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="products.html">Produits</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+        <a href="cart.html">🛒<span class="cart-count" id="cartCount">0</span></a>
+        <a href="#">👤</a>
+    </div>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+    <h1>✨ Des créations uniques en résine ✨</h1>
+    <p>La résine se transforme en poésie visuelle</p>
+    <p>📍 Agen</p>
+    <a href="contact.html" class="cta-button">Commandez vos créations</a>
+</section>
+</main>
+
+<footer>
+<div class="footer-content">
+    <div class="footer-section">
+        <h3>Hérésine</h3>
+        <p>Des créations uniques où la résine se transforme en poésie visuelle</p>
+        <p>📍 Agen</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_heresine_/" target="_blank">📷</a>
+        </div>
+    </div>
+</div>
+<div class="copyright">
+    <p>&copy; 2025 Hérésine. Tous droits réservés.</p>
+</div>
+</footer>
+
+<div class="cookie-banner" id="cookieBanner">
+    <div class="cookie-content">
+        <p>Nous utilisons des cookies pour améliorer votre expérience. 
+        <button onclick="acceptCookies()">Accepter</button> 
+        <button onclick="declineCookies()">Refuser</button></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hérésine - Contact</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+</head>
+<body>
+<header>
+<nav>
+    <div class="logo">Hérésine</div>
+    <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="products.html">Produits</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-icons">
+        <a href="cart.html">🛒<span class="cart-count" id="cartCount">0</span></a>
+    </div>
+</nav>
+</header>
+
+<main class="page-content">
+<h1 class="page-title">Contactez-nous</h1>
+<p>Écrivez-nous en DM pour vos commandes 📩</p>
+<form style="max-width:600px;margin:0 auto;background:white;padding:2rem;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.1);">
+    <div style="margin-bottom:1.5rem;">
+        <label>Nom</label>
+        <input type="text" style="width:100%;padding:0.8rem;border:1px solid #ddd;border-radius:8px;" required>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+        <label>Email</label>
+        <input type="email" style="width:100%;padding:0.8rem;border:1px solid #ddd;border-radius:8px;" required>
+    </div>
+    <div style="margin-bottom:1.5rem;">
+        <label>Message</label>
+        <textarea style="width:100%;padding:0.8rem;border:1px solid #ddd;border-radius:8px;min-height:150px;" required></textarea>
+    </div>
+    <button type="submit" class="cta-button" style="width:100%;display:block;">Envoyer</button>
+</form>
+</main>
+
+<footer>
+<div class="footer-content">
+    <div class="footer-section">
+        <h3>Hérésine</h3>
+        <p>Des créations uniques où la résine se transforme en poésie visuelle</p>
+        <p>📍 Agen</p>
+        <div class="social-links">
+            <a href="https://www.instagram.com/_heresine_/" target="_blank">📷</a>
+        </div>
+    </div>
+</div>
+<div class="copyright">
+    <p>&copy; 2025 Hérésine. Tous droits réservés.</p>
+</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

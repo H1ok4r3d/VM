@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hérésine - Paiement</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo">Hérésine</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="products.html">Produits</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-icons">
+            <a href="cart.html">🛒<span class="cart-count" id="cartCount">0</span></a>
+        </div>
+    </nav>
+</header>
+
+<main class="page-content">
+    <h1 class="page-title">Paiement</h1>
+    <p>Simulation de paiement. Les données de paiement ne sont pas réelles.</p>
+    <button class="cta-button" onclick="alert('Paiement effectué !'); localStorage.clear(); updateCartCount(); window.location.href='index.html';">Payer</button>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>Hérésine</h3>
+            <p>Votre boutique en ligne de confiance</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
